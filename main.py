@@ -1,5 +1,5 @@
 import discord
-from discord.ext import commands 
+from discord.ext import commands
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -19,13 +19,13 @@ async def heh(ctx, count_heh = 5):
     await ctx.send("he" * count_heh)
 
 @bot.command()
-async def ping(ctx):
-    ms = round(bot.latency * 1000) #0.075 * 1000 = 75
-    await ctx.send(f"¡Pong! Mi latencia es de {ms}ms.")
+async def latency(ctx):
+    ms = round(bot.latency * 1000)
+    await ctx.send(f'latencia: {ms}')
 
 @bot.command()
-async def message(ctx):
-    dm_channel = await bot.create_dm(ctx.author)
-    await dm_channel.send("¡Shhh! Este es un mensaje privado solo para ti.")
+async def dm(ctx):
+    dm_chanel = await bot.create_dm(ctx.author)
+    await dm_chanel.send("shhh este es un mensaje solo para ti")
 
 bot.run("Tu clave")
