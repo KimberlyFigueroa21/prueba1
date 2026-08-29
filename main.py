@@ -27,5 +27,6 @@ async def latency(ctx):
 async def dm(ctx):
     dm_chanel = await bot.create_dm(ctx.author)
     await dm_chanel.send("shhh este es un mensaje solo para ti")
+    
 
 bot.run("Tu clave")
